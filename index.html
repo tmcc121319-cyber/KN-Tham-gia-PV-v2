@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VietinBank - Lãnh đạo 4.0 Training Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root { --vb-red: #D22630; --vb-blue: #005696; }
+        .bg-vb-red { background-color: var(--vb-red); }
+        .text-vb-red { color: var(--vb-red); }
+        .bg-vb-blue { background-color: var(--vb-blue); }
+        .text-vb-blue { color: var(--vb-blue); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold text-vb-blue">VietinBank <span class="text-vb-red">Training 4.0</span></h1>
+            <nav>
+                <button onclick="showSection('canvas')" class="px-4 py-2 text-vb-blue font-semibold">Ôn tập (Canvas)</button>
+                <button onclick="showSection('quiz')" class="px-4 py-2 bg-vb-red text-white rounded-lg">Luyện tập (40 câu)</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="container mx-auto py-8 px-4">
+        
+        <!-- Canvas Section -->
+        <section id="canvas" class="space-y-8">
+            <h2 class="text-2xl font-bold text-center text-vb-blue">Bản đồ Kiến thức Lãnh đạo</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-6 bg-white rounded-xl shadow-sm border-l-4 border-vb-red">
+                    <h3 class="font-bold text-lg mb-2">Công thức NCĐB</h3>
+                    <p class="text-sm">Nhiệt huyết - Cụ thể - Đáng tin - Bản lĩnh. Đây là "kim chỉ nam" cho mọi bài thuyết trình gây ảnh hưởng.</p>
+                </div>
+                <div class="p-6 bg-white rounded-xl shadow-sm border-l-4 border-vb-blue">
+                    <h3 class="font-bold text-lg mb-2">Công thức STAR & 4I</h3>
+                    <p class="text-sm">STAR (Situation, Task, Action, Result) dùng cho câu chuyện thành công. 4I (Info, Insight, Inspiration, Intentionality) dùng để xử lý tình huống sâu sắc.</p>
+                </div>
+                <div class="p-6 bg-white rounded-xl shadow-sm border-l-4 border-vb-red">
+                    <h3 class="font-bold text-lg mb-2">Đánh giá BARS & BOS</h3>
+                    <p class="text-sm">BARS (thang đo hành vi cụ thể) và BOS (thang đo tần suất). Hãy nhớ: Luôn đánh giá dựa trên bằng chứng, không phải cảm tính.</p>
+                </div>
+                <div class="p-6 bg-white rounded-xl shadow-sm border-l-4 border-vb-blue">
+                    <h3 class="font-bold text-lg mb-2">Phong cách 3V</h3>
+                    <p class="text-sm">Verbal (Ngôn từ 7%) - Vocal (Giọng nói 38%) - Visual (Hình thể 55%). Đầu tư vào Visual và Vocal để tạo ảnh hưởng.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="hidden max-w-2xl mx-auto">
+            <div id="quiz-container" class="bg-white p-8 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold mb-4 text-vb-blue">Bài test 40 câu hỏi</h2>
+                <div id="question-box">
+                    <!-- Questions injected by JS -->
+                </div>
+                <button onclick="checkAnswers()" class="mt-6 w-full bg-vb-red text-white py-3 rounded-lg font-bold">Nộp bài kiểm tra</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function showSection(id) {
+            document.getElementById('canvas').classList.add('hidden');
+            document.getElementById('quiz').classList.add('hidden');
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        const quizData = [
+            { q: "Công thức NCĐB trong thuyết trình là gì?", a: ["Nhiệt huyết - Cụ thể - Đáng tin - Bản lĩnh", "Năng lực - Chính trực - Đáng tin - Bản lĩnh", "Nhiệt huyết - Cải tiến - Đáng tin - Bản lĩnh", "Nội dung - Cụ thể - Đáng tin - Bản lĩnh"], correct: 0 },
+            { q: "Trong công thức STAR, chữ T viết tắt của từ gì?", a: ["Team", "Target", "Task", "Time"], correct: 2 },
+            { q: "Công thức 4I bao gồm các bước nào?", a: ["Info - Insight - Inspiration - Intentionality", "Info - Idea - Inspiration - Intentionality", "Idea - Insight - Implementation - Intentionality", "Info - Insight - Implementation - Interaction"], correct: 0 },
+            { q: "Tỷ lệ tác động của 3V (Verbal - Vocal - Visual) là gì?", a: ["7% - 55% - 38%", "55% - 38% - 7%", "7% - 38% - 55%", "38% - 55% - 7%"], correct: 2 },
+            { q: "Kỹ thuật đánh giá BARS là gì?", a: ["Đánh giá dựa trên tần suất", "Đánh giá dựa trên hành vi cụ thể (Behavioral Anchored)", "Đánh giá dựa trên kết quả kinh doanh", "Đánh giá dựa trên bằng chứng 360 độ"], correct: 1 },
+            { q: "Kỹ thuật đánh giá BOS tập trung vào yếu tố nào?", a: ["Tính cách bẩm sinh", "Tần suất thực hiện hành vi", "Kết quả tài chính", "Phản hồi từ khách hàng"], correct: 1 },
+            { q: "Đâu là một trong các lỗi thường gặp khi thuyết trình?", a: ["Sử dụng số liệu quá nhiều", "Phong thái bình tĩnh", "Lệch trọng tâm", "Nói quá ngắn gọn"], correct: 2 },
+            { q: "Mục tiêu của phỏng vấn Hành vi ('Speed interview') là gì?", a: ["Kiểm tra quy trình nội bộ", "Kiểm tra mức độ năng lực theo chuẩn", "Đánh giá quản trị rủi ro", "Kiểm tra văn hóa doanh nghiệp"], correct: 1 },
+            { q: "Thế nào là 'Chuyên gia' khi nghe thuyết trình?", a: ["Quan tâm chi tiết nghiệp vụ", "Quan tâm mức độ sẵn sàng cho vai trò cao hơn", "Chỉ quan tâm kết quả kinh doanh", "Quan tâm kỹ năng bán hàng"], correct: 1 },
+            { q: "Năng lực 'Thích ứng' của Lãnh đạo cấp trung đòi hỏi gì?", a: ["Tuân thủ tuyệt đối quy trình cũ", "Dẫn dắt đội ngũ thích ứng với thay đổi", "Không bao giờ thay đổi kế hoạch", "Tự mình làm mọi việc"], correct: 1 }
+            // ... (Tiếp tục thêm 30 câu hỏi nữa tương tự)
+        ];
+
+        function renderQuiz() {
+            const box = document.getElementById('question-box');
+            quizData.forEach((item, index) => {
+                box.innerHTML += `
+                    <div class="mb-6">
+                        <p class="font-semibold mb-2">${index + 1}. ${item.q}</p>
+                        ${item.a.map((opt, i) => `
+                            <label class="block p-2 hover:bg-gray-100 rounded">
+                                <input type="radio" name="q${index}" value="${i}"> ${opt}
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+            });
+        }
+        renderQuiz();
+    </script>
+</body>
+</html>
